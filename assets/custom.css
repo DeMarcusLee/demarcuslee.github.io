@@ -74,9 +74,115 @@
   }
 }
 
-/* Give interactive course pages room beside the course navigation. */
-body:has(.shiny-embed) .hb-toc {
-  display: none;
+/* Shared by all course chapters through the Courses layout cascade. */
+.course-index-section,
+.course-content {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
+}
+
+.course-index-section :is(h1, h2, h3, h4, h5, h6, .prose, .hb-card-title, .hb-card-subtitle) {
+  font-family: inherit;
+}
+
+/* Widen the Courses overview from the theme's 65ch to roughly 1.5 times. */
+.course-index-section > .flex.flex-col {
+  width: 100%;
+  max-width: 97.5ch;
+  box-sizing: border-box;
+}
+
+.course-index-section > .flex.flex-col > .prose {
+  width: 100%;
+  max-width: none;
+}
+
+.course-layout {
+  display: flex;
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+.course-article {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.25rem 3rem;
+}
+
+.course-content {
+  width: 100%;
+  max-width: none;
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+
+.course-content :is(h1, h2, h3, h4, h5, h6, blockquote) {
+  font-family: inherit;
+}
+
+.course-content .course-title,
+.course-index-section .prose h1 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.35;
+  margin: 0.5rem 0 1rem;
+}
+
+.course-content h2 {
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.5;
+}
+
+.course-content h3 {
+  font-size: 1.3rem;
+}
+
+/* Decorative list dots leave heading text and directory anchors unchanged. */
+.course-content .content :is(h2, h3, h4, h5, h6),
+.course-index-section .prose :is(h2, h3, h4, h5, h6) {
+  position: relative;
+  padding-inline-start: 0.9em;
+}
+
+.course-content .content :is(h2, h3, h4, h5, h6)::before,
+.course-index-section .prose :is(h2, h3, h4, h5, h6)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.15em;
+  top: 0.65em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.course-breadcrumb {
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.course-layout > .hb-toc {
+  width: 180px;
+  padding-inline: 0.5rem;
+}
+
+@media (min-width: 1025px) {
+  .course-layout > .hb-sidebar-container {
+    width: 180px;
+    flex: 0 0 180px;
+  }
+
+  .course-layout > .hb-sidebar-container .hb-scrollbar {
+    padding-inline: 0.5rem;
+  }
+
+  .course-layout .hb-sidebar-custom-link {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .course-article {
+    padding-inline: 2rem;
+  }
 }
 
 .shiny-embed {

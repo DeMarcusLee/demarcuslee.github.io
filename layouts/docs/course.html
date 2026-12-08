@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{/* The direct child of Courses supplies the course title on every chapter. */}}
+  {{ $course := . }}
+  {{ $courses := site.GetPage "/courses" }}
+  {{ range .Ancestors }}
+    {{ if and .Parent (eq .Parent.RelPermalink $courses.RelPermalink) }}
+      {{ $course = . }}
+    {{ end }}
+  {{ end }}
+  <div class="course-layout">
+    {{ partial "components/sidebar.html" (dict "context" . "no_sidebar" false) }}
+    {{ partial "components/toc.html" . }}
+    <article class="course-article">
+      <main class="course-content prose prose-slate dark:prose-invert">
+        {{ if .Params.show_breadcrumb }}
+          <div class="course-breadcrumb">{{ partial "components/breadcrumb.html" . }}</div>
+        {{ end }}
+        <div class="content" data-pagefind-body>
+          <h1 class="course-title">{{ $course.Title }}</h1>
+          {{ if ne .RelPermalink $course.RelPermalink }}
+            <h2 class="course-part-title" data-pagefind-meta="title">{{ .Title }}</h2>
+          {{ else }}
+            <span data-pagefind-meta="title" hidden>{{ .Title }}</span>
+          {{ end }}
+          {{ .Content }}
+          <span data-pagefind-filter="type" hidden>docs</span>
+          {{ with .Params.categories }}<span data-pagefind-filter="category" hidden>{{ index . 0 }}</span>{{ end }}
+        </div>
+        {{ partial "components/last-edited.html" . }}
+        {{ .Scratch.Set "invert_pager" true }}
+        {{ partial "components/next-in-series.html" . }}
+        {{ partial "comments.html" . }}
+      </main>
+    </article>
+  </div>
+{{ end }}

@@ -1,7 +1,7 @@
 ---
-title: non-parametric statistics
-linkTitle: non-parametric statistics
-summary: 非参数统计检验与相关系数交互演示。
+title: 非参数统计
+linkTitle: 非参数统计
+summary: 
 type: docs
 weight: 1
 tags:
@@ -9,10 +9,10 @@ tags:
   - Nonparametric Statistics
 ---
 
-通过交互模拟，观察正态计分检验、符号检验与 KS 检验，比较不同总体分布和样本量下的表现，并通过散点图理解不同相关系数。
 
-## 交互演示
+
+## 第一部分：检验与相关系数
 
 {{< cards >}}
-  {{< card url="normal-score/" title="非参数统计演示" icon="chart-bar"  >}}
+  {{< card url="normal-score/" title="检验与相关系数交互演示" icon="chart-bar" subtitle="正态计分检验、符号检验、KS 检验与相关系数。" >}}
 {{< /cards >}}
